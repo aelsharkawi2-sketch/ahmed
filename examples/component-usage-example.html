@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserCard Component Example</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f7fafc;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 18px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #2d3748;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+
+        .demo-controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .demo-controls h3 {
+            margin-top: 0;
+            color: #2d3748;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .control-group input,
+        .control-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .control-group button {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .control-group button:hover {
+            background: #3182ce;
+        }
+
+        .control-group button.secondary {
+            background: #718096;
+        }
+
+        .control-group button.secondary:hover {
+            background: #4a5568;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .alert.info {
+            background: #bee3f8;
+            color: #2c5282;
+            border: 1px solid #90cdf4;
+        }
+
+        .alert.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert.warning {
+            background: #faf089;
+            color: #744210;
+            border: 1px solid #f6e05e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 UserCard Component Examples</h1>
+            <p>Interactive demonstration of the UserCard component with various configurations</p>
+        </div>
+
+        <div class="section">
+            <h2>📖 Basic Usage</h2>
+            <p>Here are some basic examples of the UserCard component with different configurations:</p>
+            
+            <div class="grid" id="basic-examples">
+                <!-- Basic examples will be inserted here -->
+            </div>
+
+            <div class="code-block">
+<pre>// Basic UserCard usage
+const user = {
+  id: 'user-123',
+  email: 'john@example.com',
+  username: 'johndoe',
+  firstName: 'John',
+  lastName: 'Doe',
+  isActive: true,
+  roles: ['user', 'admin']
+};
+
+const userCard = new UserCard({
+  user,
+  onEdit: (user) => console.log('Edit:', user.id),
+  onDelete: (user) => console.log('Delete:', user.id),
+  onView: (user) => console.log('View:', user.id)
+});
+
+document.getElementById('container').innerHTML = userCard.render();</pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🛠️ Interactive Demo</h2>
+            <p>Use the controls below to customize a UserCard and see the results in real-time:</p>
+            
+            <div class="demo-controls">
+                <h3>User Information</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="control-group">
+                        <label for="firstName">First Name:</label>
+                        <input type="text" id="firstName" value="John">
+                    </div>
+                    <div class="control-group">
+                        <label for="lastName">Last Name:</label>
+                        <input type="text" id="lastName" value="Doe">
+                    </div>
+                    <div class="control-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" value="john@example.com">
+                    </div>
+                    <div class="control-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" value="johndoe">
+                    </div>
+                </div>
+
+                <h3>Settings</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                    <div class="control-group">
+                        <label for="isActive">Status:</label>
+                        <select id="isActive">
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="roles">Roles (comma-separated):</label>
+                        <input type="text" id="roles" value="user,admin">
+                    </div>
+                    <div class="control-group">
+                        <label for="showActions">Show Actions:</label>
+                        <select id="showActions">
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <button onclick="updateDemoCard()">Update Card</button>
+                    <button onclick="resetDemo()" class="secondary">Reset</button>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div id="demo-card">
+                    <!-- Demo card will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Advanced Examples</h2>
+            <p>More complex scenarios and use cases:</p>
+            
+            <div class="grid" id="advanced-examples">
+                <!-- Advanced examples will be inserted here -->
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📝 Event Handling</h2>
+            <p>Click the buttons in the cards above to see event handling in action:</p>
+            <div id="event-log" class="code-block" style="max-height: 200px; overflow-y: auto;">
+                <div style="color: #a0aec0;">Event log will appear here...</div>
+            </div>
+            <button onclick="clearEventLog()" class="control-group button secondary">Clear Log</button>
+        </div>
+
+        <div class="section">
+            <h2>📚 Documentation Links</h2>
+            <div class="alert info">
+                <strong>📖 Complete Documentation:</strong> See <code>API_DOCUMENTATION.md</code> for comprehensive component documentation, including all props, methods, and styling options.
+            </div>
+            <div class="alert success">
+                <strong>💡 Pro Tip:</strong> The UserCard component is fully customizable with CSS classes and inline styles. Check out the <code>getStyles()</code> method for default styling.
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the UserCard component -->
+    <script type="module">
+        // Import the UserCard component
+        // Note: In a real application, you would import from the actual file
+        // For this demo, we'll include a simplified version inline
+
+        class UserCard {
+            constructor(props) {
+                this.props = {
+                    showActions: true,
+                    className: '',
+                    style: {},
+                    ...props
+                };
+            }
+
+            render() {
+                const { user, showActions, className, style } = this.props;
+                
+                const styleString = Object.entries(style)
+                    .map(([key, value]) => `${this.camelToKebab(key)}: ${value}`)
+                    .join('; ');
+
+                return `
+                    <div class="user-card ${className}" style="${styleString}" data-user-id="${user.id}">
+                        <div class="user-card__header">
+                            <div class="user-card__avatar">
+                                ${this.renderAvatar(user)}
+                            </div>
+                            <div class="user-card__info">
+                                <h3 class="user-card__name">${this.escapeHtml(user.firstName)} ${this.escapeHtml(user.lastName)}</h3>
+                                <p class="user-card__username">@${this.escapeHtml(user.username)}</p>
+                                <p class="user-card__email">${this.escapeHtml(user.email)}</p>
+                            </div>
+                            <div class="user-card__status">
+                                ${this.renderStatusBadge(user.isActive)}
+                            </div>
+                        </div>
+                        
+                        <div class="user-card__body">
+                            <div class="user-card__roles">
+                                ${this.renderRoles(user.roles)}
+                            </div>
+                        </div>
+                        
+                        ${showActions ? this.renderActions(user) : ''}
+                    </div>
+                `;
+            }
+
+            renderAvatar(user) {
+                const initials = `${user.firstName.charAt(0)}${user.lastName.charAt(0)}`.toUpperCase();
+                return `
+                    <div class="user-avatar" title="${this.escapeHtml(user.firstName)} ${this.escapeHtml(user.lastName)}">
+                        ${initials}
+                    </div>
+                `;
+            }
+
+            renderStatusBadge(isActive) {
+                const statusClass = isActive ? 'active' : 'inactive';
+                const statusText = isActive ? 'Active' : 'Inactive';
+                
+                return `
+                    <span class="status-badge status-badge--${statusClass}" title="User is ${statusText.toLowerCase()}">
+                        <span class="status-badge__indicator"></span>
+                        ${statusText}
+                    </span>
+                `;
+            }
+
+            renderRoles(roles) {
+                if (!roles.length) {
+                    return '<span class="user-card__no-roles">No roles assigned</span>';
+                }
+
+                return roles
+                    .map(role => `<span class="role-badge" title="Role: ${this.escapeHtml(role)}">${this.escapeHtml(role)}</span>`)
+                    .join('');
+            }
+
+            renderActions(user) {
+                return `
+                    <div class="user-card__actions">
+                        <button class="btn btn--secondary btn--sm" onclick="handleAction('view', '${user.id}')" title="View user details">
+                            👁️ View
+                        </button>
+                        <button class="btn btn--primary btn--sm" onclick="handleAction('edit', '${user.id}')" title="Edit user">
+                            ✏️ Edit
+                        </button>
+                        <button class="btn btn--danger btn--sm" onclick="handleAction('delete', '${user.id}')" title="Delete user">
+                            🗑️ Delete
+                        </button>
+                    </div>
+                `;
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            camelToKebab(str) {
+                return str.replace(/([a-z0-9]|(?=[A-Z]))([A-Z])/g, '$1-$2').toLowerCase();
+            }
+
+            static getStyles() {
+                return `
+                    .user-card {
+                        background: white;
+                        border: 1px solid #e1e5e9;
+                        border-radius: 8px;
+                        padding: 16px;
+                        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                        transition: box-shadow 0.2s ease;
+                        max-width: 400px;
+                    }
+
+                    .user-card:hover {
+                        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+                    }
+
+                    .user-card__header {
+                        display: flex;
+                        align-items: flex-start;
+                        gap: 12px;
+                        margin-bottom: 16px;
+                    }
+
+                    .user-avatar {
+                        width: 48px;
+                        height: 48px;
+                        border-radius: 50%;
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: 600;
+                        font-size: 16px;
+                        flex-shrink: 0;
+                    }
+
+                    .user-card__info {
+                        flex: 1;
+                        min-width: 0;
+                    }
+
+                    .user-card__name {
+                        margin: 0 0 4px 0;
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a202c;
+                        line-height: 1.2;
+                    }
+
+                    .user-card__username {
+                        margin: 0 0 4px 0;
+                        font-size: 14px;
+                        color: #718096;
+                        font-weight: 500;
+                    }
+
+                    .user-card__email {
+                        margin: 0;
+                        font-size: 14px;
+                        color: #4a5568;
+                        word-break: break-word;
+                    }
+
+                    .user-card__status {
+                        flex-shrink: 0;
+                    }
+
+                    .status-badge {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        padding: 4px 8px;
+                        border-radius: 12px;
+                        font-size: 12px;
+                        font-weight: 500;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                    }
+
+                    .status-badge--active {
+                        background: #c6f6d5;
+                        color: #22543d;
+                    }
+
+                    .status-badge--inactive {
+                        background: #fed7d7;
+                        color: #742a2a;
+                    }
+
+                    .status-badge__indicator {
+                        width: 6px;
+                        height: 6px;
+                        border-radius: 50%;
+                        background: currentColor;
+                    }
+
+                    .user-card__body {
+                        margin-bottom: 16px;
+                    }
+
+                    .user-card__roles {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 6px;
+                    }
+
+                    .role-badge {
+                        display: inline-block;
+                        padding: 2px 8px;
+                        background: #edf2f7;
+                        color: #4a5568;
+                        border-radius: 4px;
+                        font-size: 12px;
+                        font-weight: 500;
+                        text-transform: capitalize;
+                    }
+
+                    .user-card__no-roles {
+                        font-size: 14px;
+                        color: #a0aec0;
+                        font-style: italic;
+                    }
+
+                    .user-card__actions {
+                        display: flex;
+                        gap: 8px;
+                        justify-content: flex-end;
+                        border-top: 1px solid #e2e8f0;
+                        padding-top: 16px;
+                    }
+
+                    .btn {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        padding: 8px 12px;
+                        border: 1px solid transparent;
+                        border-radius: 6px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        text-decoration: none;
+                        cursor: pointer;
+                        transition: all 0.2s ease;
+                        background: none;
+                    }
+
+                    .btn--sm {
+                        padding: 6px 10px;
+                        font-size: 13px;
+                    }
+
+                    .btn--primary {
+                        background: #4299e1;
+                        color: white;
+                        border-color: #4299e1;
+                    }
+
+                    .btn--primary:hover {
+                        background: #3182ce;
+                        border-color: #3182ce;
+                    }
+
+                    .btn--secondary {
+                        background: #edf2f7;
+                        color: #4a5568;
+                        border-color: #e2e8f0;
+                    }
+
+                    .btn--secondary:hover {
+                        background: #e2e8f0;
+                        border-color: #cbd5e0;
+                    }
+
+                    .btn--danger {
+                        background: #fc8181;
+                        color: white;
+                        border-color: #fc8181;
+                    }
+
+                    .btn--danger:hover {
+                        background: #f56565;
+                        border-color: #f56565;
+                    }
+                `;
+            }
+        }
+
+        // Add component styles
+        const styleElement = document.createElement('style');
+        styleElement.textContent = UserCard.getStyles();
+        document.head.appendChild(styleElement);
+
+        // Sample users for examples
+        const sampleUsers = [
+            {
+                id: 'user-1',
+                email: 'john@example.com',
+                username: 'johndoe',
+                firstName: 'John',
+                lastName: 'Doe',
+                isActive: true,
+                roles: ['user', 'admin']
+            },
+            {
+                id: 'user-2',
+                email: 'jane@example.com',
+                username: 'janedoe',
+                firstName: 'Jane',
+                lastName: 'Doe',
+                isActive: false,
+                roles: ['user']
+            },
+            {
+                id: 'user-3',
+                email: 'bob@example.com',
+                username: 'bobsmith',
+                firstName: 'Bob',
+                lastName: 'Smith',
+                isActive: true,
+                roles: ['user', 'moderator']
+            },
+            {
+                id: 'user-4',
+                email: 'alice@example.com',
+                username: 'alicejohnson',
+                firstName: 'Alice',
+                lastName: 'Johnson',
+                isActive: true,
+                roles: []
+            }
+        ];
+
+        // Global functions for event handling
+        window.handleAction = function(action, userId) {
+            const user = sampleUsers.find(u => u.id === userId);
+            const message = `${action.toUpperCase()}: ${user ? user.username : userId}`;
+            logEvent(message);
+            
+            if (action === 'delete') {
+                const confirmed = confirm(`Are you sure you want to delete user ${user ? user.username : userId}?`);
+                if (confirmed) {
+                    logEvent(`DELETE CONFIRMED: ${user ? user.username : userId}`);
+                } else {
+                    logEvent(`DELETE CANCELLED: ${user ? user.username : userId}`);
+                }
+            }
+        };
+
+        window.updateDemoCard = function() {
+            const user = {
+                id: 'demo-user',
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                username: document.getElementById('username').value,
+                isActive: document.getElementById('isActive').value === 'true',
+                roles: document.getElementById('roles').value.split(',').map(r => r.trim()).filter(r => r)
+            };
+
+            const showActions = document.getElementById('showActions').value === 'true';
+
+            const userCard = new UserCard({
+                user,
+                showActions,
+                onEdit: (user) => logEvent(`EDIT: ${user.username}`),
+                onDelete: (user) => logEvent(`DELETE: ${user.username}`),
+                onView: (user) => logEvent(`VIEW: ${user.username}`)
+            });
+
+            document.getElementById('demo-card').innerHTML = userCard.render();
+            logEvent('Demo card updated');
+        };
+
+        window.resetDemo = function() {
+            document.getElementById('firstName').value = 'John';
+            document.getElementById('lastName').value = 'Doe';
+            document.getElementById('email').value = 'john@example.com';
+            document.getElementById('username').value = 'johndoe';
+            document.getElementById('isActive').value = 'true';
+            document.getElementById('roles').value = 'user,admin';
+            document.getElementById('showActions').value = 'true';
+            updateDemoCard();
+        };
+
+        window.logEvent = function(message) {
+            const logContainer = document.getElementById('event-log');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.style.color = '#e2e8f0';
+            logEntry.innerHTML = `<span style="color: #a0aec0;">[${timestamp}]</span> ${message}`;
+            logContainer.appendChild(logEntry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        };
+
+        window.clearEventLog = function() {
+            const logContainer = document.getElementById('event-log');
+            logContainer.innerHTML = '<div style="color: #a0aec0;">Event log cleared...</div>';
+        };
+
+        // Initialize examples
+        function initializeExamples() {
+            // Basic examples
+            const basicContainer = document.getElementById('basic-examples');
+            sampleUsers.forEach((user, index) => {
+                const showActions = index < 2; // Show actions for first two cards
+                const userCard = new UserCard({
+                    user,
+                    showActions,
+                    onEdit: (user) => logEvent(`EDIT: ${user.username}`),
+                    onDelete: (user) => logEvent(`DELETE: ${user.username}`),
+                    onView: (user) => logEvent(`VIEW: ${user.username}`)
+                });
+                basicContainer.innerHTML += userCard.render();
+            });
+
+            // Advanced examples
+            const advancedContainer = document.getElementById('advanced-examples');
+            
+            // Custom styled card
+            const customUser = { ...sampleUsers[0], id: 'custom-user' };
+            const customCard = new UserCard({
+                user: customUser,
+                className: 'custom-card',
+                style: { 
+                    border: '2px solid #4299e1',
+                    background: 'linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%)'
+                },
+                onEdit: (user) => logEvent(`CUSTOM EDIT: ${user.username}`),
+                onDelete: (user) => logEvent(`CUSTOM DELETE: ${user.username}`),
+                onView: (user) => logEvent(`CUSTOM VIEW: ${user.username}`)
+            });
+            advancedContainer.innerHTML += customCard.render();
+
+            // Initialize demo card
+            updateDemoCard();
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', initializeExamples);
+        
+        // Initialize immediately if DOM is already loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeExamples);
+        } else {
+            initializeExamples();
+        }
+    </script>
+</body>
+</html>
